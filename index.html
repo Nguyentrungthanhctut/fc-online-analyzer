@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC Online Upgrade Analyzer Pro × ThanhDevHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-card: #0e1628;
+      --bg-panel: #131f38;
+      --bg-input: #090f1d;
+      --border: #1e2f52;
+      --border-glow: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.12), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.14), transparent 40%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .font-display {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* TOP NAVBAR */
+    header {
+      background: rgba(14, 22, 40, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent-cyan);
+      overflow: hidden;
+      background: #090f1d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.25);
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .collab-badge {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* MUSIC PLAYER */
+    .music-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .disc-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .disc-wrap.spinning {
+      animation: spinDisc 7s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .disc-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .music-btn {
+      background: var(--accent-cyan);
+      color: #04101d;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.74rem;
+      max-width: 120px;
+    }
+
+    .music-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e2e8f0;
+    }
+
+    .music-status {
+      color: var(--accent-cyan);
+      font-size: 0.68rem;
+    }
+
+    .vol-slider {
+      width: 58px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(59, 130, 246, 0.25);
+      color: #fff;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1360px;
+      margin: 22px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: rgba(6, 182, 212, 0.16);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* TARGET CONFIG */
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .fodder-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .fodder-text {
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+
+    .fodder-text strong {
+      color: #fbbf24;
+      font-size: 0.95rem;
+    }
+
+    .bars-5 {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .bar-seg {
+      width: 18px;
+      height: 8px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+    }
+
+    /* KEYPAD 1..13 + L */
+    .keypad-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .keypad-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .keypad-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .key-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 12px 6px;
+      border-radius: 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .key-btn span.sub {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .key-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .key-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .key-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+      background: #080d18;
+    }
+
+    .key-btn.low-drop:not(:disabled) {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .key-btn.mid-drop:not(:disabled) {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .key-btn.high-drop:not(:disabled) {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .key-btn.success-fodder {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ctrl-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      border-color: #64748b;
+      background: #1e293b;
+    }
+
+    .ctrl-btn.sample {
+      border-color: rgba(139, 92, 246, 0.5);
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .ctrl-btn.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* SEQUENCE DISPLAY */
+    .seq-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 82px;
+      margin-bottom: 14px;
+    }
+
+    .seq-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .seq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .chip.c-1 { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #fca5a5; }
+    .chip.c-mid { background: rgba(245, 158, 11, 0.18); border-color: #f59e0b; color: #fde68a; }
+    .chip.c-high { background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #bae6fd; }
+    .chip.c-L { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #6ee7b7; }
+
+    /* WAVE CANVAS */
+    .chart-wrap {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      height: 135px;
+    }
+
+    canvas#waveChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ANALYSIS PANEL (RIGHT COLUMN) */
+    .verdict-box {
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      transition: all 0.25s;
+    }
+
+    .verdict-box.state-wait {
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .verdict-box.state-fodder {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(19, 31, 56, 0.95));
+    }
+
+    .verdict-box.state-danger {
+      border-color: rgba(239, 68, 68, 0.7);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(19, 31, 56, 0.95));
+    }
+
+    .verdict-box.state-ready {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(19, 31, 56, 0.95));
+    }
+
+    .verdict-box.state-go {
+      border-color: #10b981;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(19, 31, 56, 0.95));
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.22);
+    }
+
+    .verdict-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.6px;
+    }
+
+    .verdict-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .verdict-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* PROBABILITY METER */
+    .prob-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .prob-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .prob-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .prob-win { color: #34d399; }
+    .prob-lose { color: #f87171; }
+
+    .prob-bar-bg {
+      height: 12px;
+      background: #ef4444;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #34d399);
+      transition: width 0.35s ease;
+    }
+
+    .prob-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* DIAGNOSTIC METRICS */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #f8fafc;
+    }
+
+    .reason-list {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .reason-list h4 {
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .reason-list ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .reason-list li::before {
+      content: "▸ ";
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* SAVE SUCCESS FORM */
+    .save-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .save-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .save-row {
+        flex-direction: column;
+      }
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.2s;
+    }
+
+    .btn-save:hover {
+      filter: brightness(1.1);
+    }
+
+    /* HISTORY SECTION (FULL WIDTH) */
+    .history-section {
+      max-width: 1360px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .history-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .history-filters select,
+    .history-filters input {
+      width: auto;
+      min-width: 150px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      background: rgba(9, 15, 29, 0.6);
+    }
+
+    tr:hover td {
+      background: rgba(30, 47, 82, 0.28);
+    }
+
+    .sv-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .grade-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .seq-code {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #34d399;
+      letter-spacing: 0.5px;
+    }
+
+    .action-mini {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .action-mini:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .action-mini.del:hover {
+      border-color: var(--accent-red);
+      color: #fca5a5;
+    }
+
+    /* MODAL GUIDE */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .guide-step {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .guide-step h4 {
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .guide-step p, .guide-step li {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .guide-step ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-wrap" title="Bấm để đổi ảnh logo (mặc định: logo.jpg)" onclick="document.getElementById('logoPicker').click()">
+          <img id="logoImg" src="logo.jpg" alt="Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+          <div id="logoFallback" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-weight:800; color:#38bdf8; font-size:0.85rem;">FC</div>
+        </div>
+        <input type="file" id="logoPicker" accept="image/*" style="display:none" onchange="handleCustomImage(event, 'logoImg', 'logoFallback')" />
+
+        <div>
+          <div class="brand-title font-display">
+            <span>FC ONLINE UPGRADE ANALYZER</span>
+            <span class="collab-badge">× ThanhDevHub</span>
+          </div>
+          <div class="brand-sub">Hệ thống bắt nhịp dây mồi +1 đến +13 &amp; Lưu lịch sử lên thẻ theo Server</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- MINI MUSIC PLAYER -->
+        <div class="music-box">
+          <div class="disc-wrap" id="discWrap" title="Bấm để đổi ảnh bìa (mặc định: nhac2.jpg)" onclick="document.getElementById('coverPicker').click()">
+            <img id="coverImg" src="nhac2.jpg" alt="Cover" onerror="this.style.display='none'; document.getElementById('coverFallback').style.display='block';" />
+            <span id="coverFallback" style="display:none; font-size:0.8rem;">🎵</span>
+          </div>
+          <input type="file" id="coverPicker" accept="image/*" style="display:none" onchange="handleCustomImage(event, 'coverImg', 'coverFallback')" />
+
+          <button class="music-btn" id="playPauseBtn" onclick="toggleMusic()" title="Phát / Tạm dừng nhạc nền">▶</button>
+
+          <div class="music-info" title="Bấm để chọn file nhạc khác (mặc định: nhac.mp3)" style="cursor:pointer" onclick="document.getElementById('audioPicker').click()">
+            <span class="music-name" id="trackName">nhac.mp3</span>
+            <span class="music-status" id="trackStatus">Sẵn sàng phát</span>
+          </div>
+          <input type="file" id="audioPicker" accept="audio/*" style="display:none" onchange="handleCustomAudio(event)" />
+
+          <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="0.6" oninput="setVolume(this.value)" title="Âm lượng" />
+          <audio id="bgAudio" src="nhac.mp3" loop></audio>
+        </div>
+
+        <button class="btn-outline" onclick="toggleGuide(true)">📖 Hướng Dẫn Chi Tiết</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container">
+    <!-- LEFT: INPUT & WAVE -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-badge">BƯỚC 1</span>
+          <span>Cấu Hình Mục Tiêu &amp; Nhập Kết Quả Mồi</span>
+        </div>
+        <span style="font-size:0.76rem; color:var(--text-muted)">Hỗ trợ +1 đến +13</span>
+      </div>
+
+      <div class="config-grid">
+        <div class="field">
+          <label for="serverSelect">Máy Chủ (Server)</label>
+          <select id="serverSelect" onchange="onConfigChange()">
+            <option value="VN">🇻🇳 Việt Nam (VN)</option>
+            <option value="KR">🇰🇷 Hàn Quốc (KR)</option>
+            <option value="TH">🇹🇭 Thái Lan (TH)</option>
+            <option value="CN">🇨🇳 Trung Quốc (CN)</option>
+            <option value="ALL">🌐 Tất cả Server</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fromLevel">Cấp Thẻ Hiện Tại</label>
+          <select id="fromLevel" onchange="syncToLevel()"></select>
+        </div>
+
+        <div class="field">
+          <label for="toLevel">Cấp Muốn Lên</label>
+          <select id="toLevel" onchange="onConfigChange()"></select>
+        </div>
+      </div>
+
+      <!-- MANDATORY FODDER RULE -->
+      <div class="fodder-banner">
+        <div class="fodder-text" id="fodderRuleText">
+          Chuẩn mồi bắt buộc: Dùng phôi <strong>+5</strong> đập lên +6 (Đủ 5 vạch vàng)
+        </div>
+        <div class="bars-5" title="Bắt buộc đủ 5 vạch vàng">
+          <div class="bar-seg"></div>
+          <div class="bar-seg"></div>
+          <div class="bar-seg"></div>
+          <div class="bar-seg"></div>
+          <div class="bar-seg"></div>
+        </div>
+      </div>
+
+      <!-- KEYPAD 1..13 + L -->
+      <div class="keypad-header">
+        <span class="card-title" style="font-size:0.94rem;">
+          <span class="step-badge">BƯỚC 2</span> Bấm Kết Quả Sau Mỗi Lần Mồi
+        </span>
+        <span class="keypad-hint" id="keyRangeHint">Đang mở số rớt từ 1 đến 4</span>
+      </div>
+
+      <div class="keypad-grid" id="keypadGrid"></div>
+
+      <div class="control-row">
+        <button class="ctrl-btn" onclick="undoLast()">⌫ Xóa 1 bước (Backspace)</button>
+        <button class="ctrl-btn danger" onclick="clearSequence()">🗑️ Làm mới dây (Esc)</button>
+        <button class="ctrl-btn sample" onclick="loadSampleSequence()">⚡ Thử dây mẫu (1111231)</button>
+      </div>
+
+      <!-- CURRENT SEQUENCE -->
+      <div class="seq-box">
+        <div class="seq-label">
+          <span>Chuỗi kết quả mồi hiện tại (<strong id="stepCount">0</strong> lần mồi)</span>
+          <span id="rawSeqText" style="font-family:'Chakra Petch',sans-serif; color:#38bdf8;">—</span>
+        </div>
+        <div class="seq-chips" id="seqChips">
+          <span style="color:var(--text-muted); font-size:0.83rem;">Chưa có dữ liệu mồi. Bấm các số phía trên sau mỗi lần đập phôi mồi...</span>
+        </div>
+      </div>
+
+      <!-- WAVE CHART -->
+      <div class="chart-wrap">
+        <canvas id="waveChart"></canvas>
+      </div>
+    </section>
+
+    <!-- RIGHT: DEEP ANALYSIS & SAVE -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-badge">BƯỚC 3</span>
+          <span>Phân Tích Nhịp Dây &amp; Tín Hiệu Vào Thẻ</span>
+        </div>
+      </div>
+
+      <!-- VERDICT BANNER -->
+      <div class="verdict-box state-wait" id="verdictBox">
+        <span class="verdict-tag" id="verdictTag" style="background:rgba(148,163,184,0.2); color:#cbd5e1;">CHỜ DỮ LIỆU MỒI</span>
+        <div class="verdict-title" id="verdictTitle">Hãy nhập các lần mồi đầu tiên</div>
+        <div class="verdict-desc" id="verdictDesc">
+          Chọn đúng cấp cộng cần đập, dùng phôi cùng cấp đủ 5 vạch vàng để mồi và nhập số rớt tương ứng.
+        </div>
+      </div>
+
+      <!-- PROBABILITY BAR -->
+      <div class="prob-card">
+        <div class="prob-header">
+          <span style="font-size:0.82rem; font-weight:700; color:#e2e8f0;">Tỉ Lệ Kỳ Vọng Nhịp Hiện Tại (Tham Khảo)</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);" id="baseRateLabel">Tỉ lệ nền mốc: ~28%</span>
+        </div>
+        <div class="prob-numbers">
+          <span class="prob-win">Thành công: <span id="winPct">28%</span></span>
+          <span class="prob-lose">Thất bại: <span id="losePct">72%</span></span>
+        </div>
+        <div class="prob-bar-bg">
+          <div class="prob-bar-fill" id="probFill" style="width: 28%;"></div>
+        </div>
+        <div class="prob-note">
+          * Chỉ số ước tính kết hợp xác suất nền của mốc cộng và độ sâu chuỗi xịt/nhịp hồi thực tế.
+        </div>
+      </div>
+
+      <!-- 4 DIAGNOSTIC METRICS -->
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <div class="metric-label">Chuỗi xịt đáy sâu nhất</div>
+          <div class="metric-val" id="mDeepStreak">0 lần</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Cấu trúc nhịp hồi</div>
+          <div class="metric-val" id="mBouncePattern">Chưa hình thành</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Trạng thái bước cuối</div>
+          <div class="metric-val" id="mLastDrop">—</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Tỉ lệ xịt của cả chuỗi</div>
+          <div class="metric-val" id="mFailRatio">0%</div>
+        </div>
+      </div>
+
+      <!-- REASONING LIST -->
+      <div class="reason-list">
+        <h4>Luận Giải Chi Tiết Thuật Toán</h4>
+        <ul id="reasonUl">
+          <li>Chưa đủ bước mồi để phân tích dao động máy chủ.</li>
+        </ul>
+      </div>
+
+      <!-- SAVE SUCCESSFUL CHAIN -->
+      <div class="save-box">
+        <div style="font-size:0.86rem; font-weight:700; color:#6ee7b7;">
+          🏆 Đập Thẻ Chính Thành Công? Lưu Ngay Dây Này!
+        </div>
+        <div style="font-size:0.76rem; color:#a7f3d0; margin-top:2px;">
+          Dây sẽ được lưu vào lịch sử theo đúng Server và mốc cộng bạn vừa chọn.
+        </div>
+        <div class="save-row">
+          <input type="text" id="playerNoteInput" placeholder="Tên cầu thủ / mùa thẻ (VD: Ronaldo ICON +6)..." />
+          <button class="btn-save" onclick="saveSuccessfulChain()">+ Lưu Dây Thành Công</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HISTORY BY SERVER -->
+  <section class="history-section">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>📜 Lịch Sử Dây Đã Lên Thành Công Theo Server</span>
+          <span class="step-badge" id="historyCountBadge">0 dây</span>
+        </div>
+
+        <div class="history-filters">
+          <select id="filterServer" onchange="renderHistory()">
+            <option value="ALL">Lọc: Tất cả Server</option>
+            <option value="VN">🇻🇳 Server VN</option>
+            <option value="KR">🇰🇷 Server KR</option>
+            <option value="TH">🇹🇭 Server TH</option>
+            <option value="CN">🇨🇳 Server CN</option>
+          </select>
+
+          <select id="filterGrade" onchange="renderHistory()">
+            <option value="ALL">Lọc: Mọi mốc cộng</option>
+          </select>
+
+          <input type="text" id="searchHistory" placeholder="Tìm tên cầu thủ hoặc dãy số..." oninput="renderHistory()" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Server</th>
+              <th>Mốc Nâng Cấp</th>
+              <th>Chuỗi Mồi Đã Nổ</th>
+              <th>Số Bước</th>
+              <th>Cầu Thủ / Ghi Chú</th>
+              <th>Thời Gian</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="historyTbody">
+            <tr>
+              <td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">
+                Chưa có lịch sử dây thành công nào được lưu. Khi đập lên thẻ chính thành công, hãy bấm <strong>"+ Lưu Dây Thành Công"</strong> ở bảng trên!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    FC Online Upgrade Analyzer Pro <strong>× ThanhDevHub</strong> — Dữ liệu lịch sử lưu tự động trên trình duyệt của bạn.
+  </footer>
+
+  <!-- GUIDE MODAL -->
+  <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) toggleGuide(false)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="font-display" style="color:#38bdf8;">📖 HƯỚNG DẪN SỬ DỤNG CHI TIẾT</h3>
+        <button class="ctrl-btn" onclick="toggleGuide(false)">✕ Đóng</button>
+      </div>
+
+      <div class="guide-step">
+        <h4>1. Chọn đúng Server &amp; Mốc nâng cấp (+1 đến +13)</h4>
+        <p>Chọn máy chủ bạn đang chơi (VN, KR, TH, CN) và chọn <strong>Cấp thẻ hiện tại ➔ Cấp muốn lên</strong>. Hệ thống sẽ tự động tính chuẩn phôi mồi và mở khóa đúng dải số kết quả rớt tương ứng (từ 1 đến 12).</p>
+      </div>
+
+      <div class="guide-step">
+        <h4>2. Quy tắc chuẩn phôi mồi (Bắt buộc 5 vạch vàng)</h4>
+        <ul>
+          <li>Muốn đập thẻ chính từ <strong>+X lên +(X+1)</strong>, bạn bắt buộc phải dùng phôi mồi cấp <strong>+X</strong>. Ví dụ: Đập +5 lên +6 thì dùng phôi +5; đập +8 lên +9 thì dùng phôi +8.</li>
+          <li>Mỗi lần mồi phải bỏ đủ nguyên liệu để thanh tỉ lệ sáng đủ <strong>5 vạch vàng</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="guide-step">
+        <h4>3. Nhập kết quả mồi &amp; Đọc tín hiệu phân tích</h4>
+        <ul>
+          <li>Sau mỗi lần đập mồi, bấm số cấp thẻ bị rớt về (từ <strong>1</strong> đến <strong>12</strong>) hoặc bấm <strong>Lên (Nổ)</strong> nếu phôi mồi bất ngờ lên cấp.</li>
+          <li><strong>Đèn Vàng / Đỏ (MỒI TIẾP / DỪNG LẠI):</strong> Dây chưa tạo đáy sâu hoặc mồi vừa nổ liên tiếp, không đưa thẻ chính vào.</li>
+          <li><strong>Đèn Xanh Lá (ĐẬP CHÍNH NGAY):</strong> Khi xuất hiện chuỗi xịt sâu liên tiếp (như <code>1111</code>), có nhịp hồi nhẹ (<code>2-3</code>) rồi chốt rơi về đáy (<code>1</code>), hãy cho thẻ chính vào đập ngay.</li>
+        </ul>
+      </div>
+
+      <div class="guide-step">
+        <h4>4. Tùy chỉnh Logo &amp; Nhạc nền của bạn</h4>
+        <p>Đặt 3 file <code>logo.jpg</code>, <code>nhac.mp3</code>, <code>nhac2.jpg</code> cùng thư mục với file HTML này để tự động hiển thị. Ngoài ra bạn có thể bấm trực tiếp vào ảnh logo, ảnh bìa đĩa nhạc hoặc tên bài hát trên thanh menu để chọn file từ máy bất kỳ lúc nào.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // BASE SUCCESS RATES BY TARGET GRADE (+2 to +13) - APPROXIMATE REFERENCE
+    const BASE_RATES = {
+      2: 85,
+      3: 68,
+      4: 52,
+      5: 38,
+      6: 28,
+      7: 20,
+      8: 14,
+      9: 9,
+      10: 6,
+      11: 4,
+      12: 2.5,
+      13: 1.5
+    };
+
+    const STORAGE_KEY = 'fco_thanhdevhub_history_v1';
+    let sequence = []; // array of numbers (1..12) or 'L'
+
+    // INITIALIZE LEVEL DROPDOWNS (+1..+12 -> +2..+13)
+    function initLevels() {
+      const fromSel = document.getElementById('fromLevel');
+      const toSel = document.getElementById('toLevel');
+      const filterGrade = document.getElementById('filterGrade');
+
+      fromSel.innerHTML = '';
+      toSel.innerHTML = '';
+
+      for (let i = 1; i <= 12; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = `+${i}`;
+        if (i === 5) opt.selected = true;
+        fromSel.appendChild(opt);
+      }
+
+      for (let j = 2; j <= 13; j++) {
+        const opt = document.createElement('option');
+        opt.value = j;
+        opt.textContent = `+${j}`;
+        if (j === 6) opt.selected = true;
+        toSel.appendChild(opt);
+
+        const fOpt = document.createElement('option');
+        fOpt.value = `+${j - 1}→+${j}`;
+        fOpt.textContent = `Mốc +${j - 1} ➔ +${j}`;
+        filterGrade.appendChild(fOpt);
+      }
+
+      buildKeypad();
+      updateFodderBanner();
+      analyzeSequence();
+      renderHistory();
+    }
+
+    function syncToLevel() {
+      const fromVal = parseInt(document.getElementById('fromLevel').value, 10);
+      const toSel = document.getElementById('toLevel');
+      toSel.value = fromVal + 1;
+      onConfigChange();
+    }
+
+    function onConfigChange() {
+      const fromSel = document.getElementById('fromLevel');
+      const toSel = document.getElementById('toLevel');
+      let fromVal = parseInt(fromSel.value, 10);
+      let toVal = parseInt(toSel.value, 10);
+
+      if (toVal <= fromVal) {
+        toVal = fromVal + 1;
+        toSel.value = toVal;
+      } else if (toVal > fromVal + 1) {
+        fromVal = toVal - 1;
+        fromSel.value = fromVal;
+      }
+
+      // Remove any sequence values that exceed the new max drop (fromVal - 1)
+      const maxDrop = Math.max(1, fromVal - 1);
+      sequence = sequence.filter(item => item === 'L' || item <= maxDrop);
+
+      buildKeypad();
+      updateFodderBanner();
+      renderSequence();
+      analyzeSequence();
+    }
+
+    function updateFodderBanner() {
+      const fromVal = parseInt(document.getElementById('fromLevel').value, 10);
+      const toVal = parseInt(document.getElementById('toLevel').value, 10);
+      const maxDrop = Math.max(1, fromVal - 1);
+
+      document.getElementById('fodderRuleText').innerHTML =
+        `Chuẩn mồi bắt buộc: Dùng phôi <strong>+${fromVal}</strong> đập lên +${toVal} (Đủ 5 vạch vàng)`;
+
+      document.getElementById('keyRangeHint').textContent =
+        fromVal === 1
+          ? 'Mốc +1→+2: Chỉ có rớt về 1 hoặc Lên (Nổ)'
+          : `Đang mở số rớt từ 1 đến ${maxDrop} (theo cấp mồi +${fromVal})`;
+    }
+
+    // BUILD KEYPAD 1..13 + L
+    function buildKeypad() {
+      const grid = document.getElementById('keypadGrid');
+      const fromVal = parseInt(document.getElementById('fromLevel').value, 10);
+      const maxDrop = Math.max(1, fromVal - 1);
+
+      grid.innerHTML = '';
+
+      for (let num = 1; num <= 13; num++) {
+        const btn = document.createElement('button');
+        btn.className = 'key-btn';
+        if (num === 1) btn.classList.add('low-drop');
+        else if (num <= 4) btn.classList.add('mid-drop');
+        else btn.classList.add('high-drop');
+
+        btn.disabled = num > maxDrop;
+        btn.innerHTML = `<span>${num}</span><span class="sub">Rớt +${num}</span>`;
+        btn.onclick = () => addResult(num);
+        grid.appendChild(btn);
+      }
+
+      const lBtn = document.createElement('button');
+      lBtn.className = 'key-btn success-fodder';
+      lBtn.innerHTML = `<span>L</span><span class="sub">Mồi Lên</span>`;
+      lBtn.onclick = () => addResult('L');
+      grid.appendChild(lBtn);
+    }
+
+    function addResult(val) {
+      sequence.push(val);
+      renderSequence();
+      analyzeSequence();
+    }
+
+    function undoLast() {
+      if (sequence.length === 0) return;
+      sequence.pop();
+      renderSequence();
+      analyzeSequence();
+    }
+
+    function clearSequence() {
+      sequence = [];
+      renderSequence();
+      analyzeSequence();
+    }
+
+    function loadSampleSequence() {
+      const fromVal = parseInt(document.getElementById('fromLevel').value, 10);
+      if (fromVal < 4) {
+        document.getElementById('fromLevel').value = 5;
+        document.getElementById('toLevel').value = 6;
+        onConfigChange();
+      }
+      sequence = [1, 1, 1, 1, 2, 3, 1];
+      renderSequence();
+      analyzeSequence();
+    }
+
+    function renderSequence() {
+      const chipsWrap = document.getElementById('seqChips');
+      const stepCount = document.getElementById('stepCount');
+      const rawText = document.getElementById('rawSeqText');
+
+      stepCount.textContent = sequence.length;
+      rawText.textContent = sequence.length ? sequence.join('') : '—';
+
+      if (sequence.length === 0) {
+        chipsWrap.innerHTML = '<span style="color:var(--text-muted); font-size:0.83rem;">Chưa có dữ liệu mồi. Bấm các số phía trên sau mỗi lần đập phôi mồi...</span>';
+        drawWaveChart();
+        return;
+      }
+
+      chipsWrap.innerHTML = '';
+      sequence.forEach((item, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        if (item === 'L') {
+          chip.classList.add('c-L');
+          chip.textContent = `#${idx + 1}: Lên`;
+        } else if (item === 1) {
+          chip.classList.add('c-1');
+          chip.textContent = `1`;
+        } else if (item <= 4) {
+          chip.classList.add('c-mid');
+          chip.textContent = `${item}`;
+        } else {
+          chip.classList.add('c-high');
+          chip.textContent = `${item}`;
+        }
+        chipsWrap.appendChild(chip);
+      });
+
+      drawWaveChart();
+    }
+
+    // WAVE VISUALIZATION CANVAS
+    function drawWaveChart() {
+      const canvas = document.getElementById('waveChart');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const y = (h / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      if (sequence.length === 0) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Biểu đồ sóng nhịp rớt sẽ hiển thị khi bạn nhập dữ liệu mồi', w / 2, h / 2 + 4);
+        return;
+      }
+
+      const toVal = parseInt(document.getElementById('toLevel').value, 10);
+      const numericVals = sequence.map(v => (v === 'L' ? toVal : v));
+      const maxVal = Math.max(4, ...numericVals);
+      const padX = 24;
+      const padY = 22;
+      const plotW = w - padX * 2;
+      const plotH = h - padY * 2;
+
+      const points = numericVals.map((val, idx) => {
+        const x = sequence.length === 1
+          ? w / 2
+          : padX + (idx / (sequence.length - 1)) * plotW;
+        const y = padY + plotH - ((val - 1) / Math.max(1, maxVal - 1)) * plotH;
+        return { x, y, raw: sequence[idx] };
+      });
+
+      // Line gradient
+      ctx.beginPath();
+      points.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Points
+      points.forEach(pt => {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+        if (pt.raw === 'L') ctx.fillStyle = '#10b981';
+        else if (pt.raw === 1) ctx.fillStyle = '#ef4444';
+        else ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#090f1d';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 11px "Chakra Petch", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pt.raw, pt.x, pt.y - 9);
+      });
+    }
+
+    // CORE UPGRADE CHAIN ANALYZER
+    function analyzeSequence() {
+      const fromVal = parseInt(document.getElementById('fromLevel').value, 10);
+      const toVal = parseInt(document.getElementById('toLevel').value, 10);
+      const baseRate = BASE_RATES[toVal] || 20;
+
+      document.getElementById('baseRateLabel').textContent = `Tỉ lệ nền +${fromVal}➔+${toVal}: ~${baseRate}%`;
+
+      const box = document.getElementById('verdictBox');
+      const tag = document.getElementById('verdictTag');
+      const title = document.getElementById('verdictTitle');
+      const desc = document.getElementById('verdictDesc');
+      const reasonUl = document.getElementById('reasonUl');
+
+      if (sequence.length === 0) {
+        box.className = 'verdict-box state-wait';
+        tag.style.background = 'rgba(148,163,184,0.2)';
+        tag.style.color = '#cbd5e1';
+        tag.textContent = 'CHỜ DỮ LIỆU MỒI';
+        title.textContent = 'Hãy nhập các lần mồi đầu tiên';
+        desc.textContent = `Dùng phôi +${fromVal} đủ 5 vạch vàng để mồi trước và bấm kết quả rớt tương ứng.`;
+
+        setProbDisplay(baseRate);
+        document.getElementById('mDeepStreak').textContent = '0 lần';
+        document.getElementById('mBouncePattern').textContent = 'Chưa hình thành';
+        document.getElementById('mLastDrop').textContent = '—';
+        document.getElementById('mFailRatio').textContent = '0%';
+        reasonUl.innerHTML = '<li>Chưa có dữ liệu mồi để đánh giá nhịp server.</li>';
+        return;
+      }
+
+      // Compute diagnostic metrics
+      let maxDeep1Streak = 0;
+      let cur1Streak = 0;
+      let failCount = 0;
+      let recentWins = 0;
+
+      sequence.forEach((v, idx) => {
+        if (v !== 'L') {
+          failCount++;
+          if (v === 1) {
+            cur1Streak++;
+            if (cur1Streak > maxDeep1Streak) maxDeep1Streak = cur1Streak;
+          } else {
+            cur1Streak = 0;
+          }
+        } else {
+          cur1Streak = 0;
+          if (idx >= sequence.length - 3) recentWins++;
+        }
+      });
+
+      const lastVal = sequence[sequence.length - 1];
+      const prevVal = sequence.length >= 2 ? sequence[sequence.length - 2] : null;
+      const prev2Val = sequence.length >= 3 ? sequence[sequence.length - 3] : null;
+      const failRatio = Math.round((failCount / sequence.length) * 100);
+
+      // Check classic V-bounce ending: e.g., deep streak earlier + bounce (2..fromVal-1) + drop back to 1
+      const hasBounceDip =
+        sequence.length >= 4 &&
+        lastVal === 1 &&
+        typeof prevVal === 'number' &&
+        prevVal >= 2 &&
+        maxDeep1Streak >= 2;
+
+      // Check pure deep streak ending at 1 (e.g., 1111 or 11111)
+      let trailingOnes = 0;
+      for (let i = sequence.length - 1; i >= 0; i--) {
+        if (sequence[i] === 1) trailingOnes++;
+        else break;
+      }
+
+      // Update Metric Cards
+      document.getElementById('mDeepStreak').textContent = `${maxDeep1Streak} lần rớt +1 liên tiếp`;
+      document.getElementById('mBouncePattern').textContent = hasBounceDip
+        ? `Có nhịp hồi (${prevVal} ➔ 1)`
+        : (typeof lastVal === 'number' && lastVal >= 2 ? `Đang nhịp hồi (+${lastVal})` : 'Đang dò đáy');
+      document.getElementById('mLastDrop').textContent = lastVal === 'L' ? 'Mồi vừa Lên (Nổ)' : `Rớt về +${lastVal}`;
+      document.getElementById('mFailRatio').textContent = `${failRatio}% (${failCount}/${sequence.length})`;
+
+      // Scoring algorithm
+      let multiplier = 1.0;
+      const reasons = [];
+
+      if (lastVal === 'L') {
+        multiplier -= 0.45;
+        reasons.push('Phôi mồi vừa nổ lên cấp ở bước cuối — nhịp server vừa xả tỉ lệ thành công.');
+      }
+
+      if (recentWins >= 2) {
+        multiplier -= 0.35;
+        reasons.push(`Có ${recentWins} lần nổ mồi trong 3 bước gần nhất — dây đang trả thưởng cho phôi.`);
+      }
+
+      if (maxDeep1Streak >= 4) {
+        multiplier += 0.45;
+        reasons.push(`Xuất hiện chuỗi xịt sâu ${maxDeep1Streak} lần rớt về +1 liên tiếp — tích lũy độ trễ tốt.`);
+      } else if (maxDeep1Streak >= 2) {
+        multiplier += 0.2;
+        reasons.push(`Có chuỗi ${maxDeep1Streak} lần rớt đáy +1, đã tạo nền cho nhịp bật.`);
+      }
+
+      if (hasBounceDip) {
+        multiplier += 0.55;
+        reasons.push(`Đạt chuẩn mẫu hình "Hồi giả rồi chốt đáy" (${prev2Val !== null ? prev2Val + ' ➔ ' : ''}${prevVal} ➔ 1) — điểm rơi lý tưởng để đưa thẻ chính vào.`);
+      } else if (typeof lastVal === 'number' && lastVal >= 2 && maxDeep1Streak >= 3) {
+        multiplier += 0.15;
+        reasons.push(`Dây vừa xịt sâu và đang hồi nhẹ lên +${lastVal} — nên mồi thêm 1 phát nếu rớt về 1 là đập chính.`);
+      }
+
+      if (trailingOnes >= 5) {
+        multiplier += 0.35;
+        reasons.push(`Đã xịt thẳng ${trailingOnes} phát về +1 chưa hồi — lực nén rất căng.`);
+      }
+
+      if (sequence.length < 3) {
+        reasons.push('Số lần mồi còn ít (< 3 bước), độ nhiễu server vẫn cao.');
+      }
+
+      const estimatedWin = Math.min(88, Math.max(4, Math.round(baseRate * multiplier)));
+      setProbDisplay(estimatedWin);
+
+      // Final Verdict State
+      if (lastVal === 'L' || recentWins >= 2) {
+        box.className = 'verdict-box state-danger';
+        tag.style.background = 'rgba(239,68,68,0.25)';
+        tag.style.color = '#fca5a5';
+        tag.textContent = 'CẢNH BÁO • KHÔNG ĐẬP CHÍNH';
+        title.textContent = 'DỪNG LẠI HOẶC MỒI XẢ TIẾP';
+        desc.textContent = 'Phôi mồi vừa nổ lên cấp, tỉ lệ bị hút ngược rất cao. Tuyệt đối chưa cho thẻ chính vào lúc này.';
+      } else if (hasBounceDip || trailingOnes >= 5 || (trailingOnes >= 4 && fromVal <= 6)) {
+        box.className = 'verdict-box state-go';
+        tag.style.background = 'rgba(16,185,129,0.28)';
+        tag.style.color = '#6ee7b7';
+        tag.textContent = 'TÍN HIỆU ĐẸP • VÀO THẺ';
+        title.textContent = `ĐẬP THẺ CHÍNH +${fromVal} ➔ +${toVal} NGAY!`;
+        desc.textContent = 'Chuỗi mồi đã tạo đáy sâu và chốt điểm rơi chuẩn nhịp. Đưa thẻ chính vào đủ 5 vạch vàng và nâng cấp ngay.';
+      } else if (typeof lastVal === 'number' && lastVal >= 2 && maxDeep1Streak >= 3) {
+        box.className = 'verdict-box state-ready';
+        tag.style.background = 'rgba(56,189,248,0.25)';
+        tag.style.color = '#7dd3fc';
+        tag.textContent = 'SẮP CHÍN DÂY • CANH NHỊP';
+        title.textContent = 'MỒI THÊM 1 PHÁT CHỐT ĐÁY';
+        desc.textContent = `Dây đang hồi lên +${lastVal} sau chuỗi xịt sâu. Mồi thêm 1 con phôi +${fromVal}: nếu rớt về 1 thì cho thẻ chính vào ngay!`;
+      } else {
+        box.className = 'verdict-box state-fodder';
+        tag.style.background = 'rgba(245,158,11,0.25)';
+        tag.style.color = '#fde68a';
+        tag.textContent = 'CHƯA ĐỦ NHỊP • MỒI TIẾP';
+        title.textContent = `TIẾP TỤC MỒI PHÔI +${fromVal}`;
+        desc.textContent = 'Chuỗi rớt chưa đạt độ sâu hoặc chưa có nhịp hồi chốt đáy rõ ràng. Kiên nhẫn mồi thêm để dò nhịp.';
+      }
+
+      reasonUl.innerHTML = reasons.map(r => `<li>${r}</li>`).join('');
+    }
+
+    function setProbDisplay(winPct) {
+      const losePct = 100 - winPct;
+      document.getElementById('winPct').textContent = `${winPct}%`;
+      document.getElementById('losePct').textContent = `${losePct}%`;
+      document.getElementById('probFill').style.width = `${winPct}%`;
+    }
+
+    // SAVE & RENDER HISTORY BY SERVER
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function saveSuccessfulChain() {
+      if (sequence.length === 0) {
+        alert('Bạn chưa nhập chuỗi mồi nào để lưu!');
+        return;
+      }
+
+      const server = document.getElementById('serverSelect').value;
+      const fromVal = document.getElementById('fromLevel').value;
+      const toVal = document.getElementById('toLevel').value;
+      const note = document.getElementById('playerNoteInput').value.trim() || 'Thẻ nâng cấp thành công';
+
+      const entry = {
+        id: Date.now(),
+        server: server === 'ALL' ? 'VN' : server,
+        grade: `+${fromVal}→+${toVal}`,
+        seq: [...sequence],
+        note,
+        time: new Date().toLocaleString('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        })
+      };
+
+      const list = getHistory();
+      list.unshift(entry);
+      saveHistory(list);
+
+      document.getElementById('playerNoteInput').value = '';
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const fServer = document.getElementById('filterServer').value;
+      const fGrade = document.getElementById('filterGrade').value;
+      const q = document.getElementById('searchHistory').value.trim().toLowerCase();
+
+      const filtered = list.filter(item => {
+        if (fServer !== 'ALL' && item.server !== fServer) return false;
+        if (fGrade !== 'ALL' && item.grade !== fGrade) return false;
+        if (q) {
+          const seqStr = item.seq.join('').toLowerCase();
+          const noteStr = item.note.toLowerCase();
+          if (!seqStr.includes(q) && !noteStr.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('historyCountBadge').textContent = `${filtered.length} dây`;
+      const tbody = document.getElementById('historyTbody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">
+              Không có dữ liệu dây thành công phù hợp bộ lọc.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><span class="sv-pill">${item.server}</span></td>
+          <td><span class="grade-pill">${item.grade}</span></td>
+          <td><span class="seq-code">${item.seq.join(' - ')}</span></td>
+          <td>${item.seq.length} bước</td>
+          <td>${escapeHtml(item.note)}</td>
+          <td style="color:var(--text-muted); font-size:0.78rem;">${item.time}</td>
+          <td>
+            <button class="action-mini" onclick="loadHistoryChain(${item.id})" title="Nạp dây này lên bảng phân tích">Nạp</button>
+            <button class="action-mini" onclick="copyChain('${item.seq.join('')}')" title="Sao chép dãy số">Copy</button>
+            <button class="action-mini del" onclick="deleteHistoryChain(${item.id})" title="Xóa">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function loadHistoryChain(id) {
+      const item = getHistory().find(x => x.id === id);
+      if (!item) return;
+
+      const match = item.grade.match(/\+(\d+)→\+(\d+)/);
+      if (match) {
+        document.getElementById('fromLevel').value = match[1];
+        document.getElementById('toLevel').value = match[2];
+        onConfigChange();
+      }
+      document.getElementById('serverSelect').value = item.server;
+      sequence = [...item.seq];
+      renderSequence();
+      analyzeSequence();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyChain(str) {
+      navigator.clipboard?.writeText(str);
+      alert(`Đã sao chép dây: ${str}`);
+    }
+
+    function deleteHistoryChain(id) {
+      const list = getHistory().filter(x => x.id !== id);
+      saveHistory(list);
+      renderHistory();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // MUSIC & MEDIA HANDLERS
+    function toggleMusic() {
+      const audio = document.getElementById('bgAudio');
+      const btn = document.getElementById('playPauseBtn');
+      const disc = document.getElementById('discWrap');
+      const status = document.getElementById('trackStatus');
+
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.textContent = '⏸';
+          disc.classList.add('spinning');
+          status.textContent = 'Đang phát...';
+        }).catch(() => {
+          status.textContent = 'Chưa tìm thấy nhac.mp3';
+          alert('Không tìm thấy file nhac.mp3 trong thư mục. Bạn có thể bấm vào tên bài hát để chọn file nhạc từ máy!');
+        });
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+        disc.classList.remove('spinning');
+        status.textContent = 'Đã tạm dừng';
+      }
+    }
+
+    function setVolume(val) {
+      document.getElementById('bgAudio').volume = parseFloat(val);
+    }
+
+    function handleCustomAudio(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const audio = document.getElementById('bgAudio');
+      audio.src = URL.createObjectURL(file);
+      document.getElementById('trackName').textContent = file.name;
+      toggleMusic();
+    }
+
+    function handleCustomImage(e, imgId, fallbackId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById(imgId);
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+      document.getElementById(fallbackId).style.display = 'none';
+    }
+
+    function toggleGuide(open) {
+      document.getElementById('guideModal').classList.toggle('open', open);
+    }
+
+    // KEYBOARD SHORTCUTS (1..9, L, Backspace, Escape)
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      const fromVal = parseInt(document.getElementById('fromLevel').value, 10);
+      const maxDrop = Math.max(1, fromVal - 1);
+
+      if (e.key >= '1' && e.key <= '9') {
+        const num = parseInt(e.key, 10);
+        if (num <= maxDrop) addResult(num);
+      } else if (e.key.toLowerCase() === 'l') {
+        addResult('L');
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        undoLast();
+      } else if (e.key === 'Escape') {
+        clearSequence();
+      }
+    });
+
+    window.addEventListener('resize', drawWaveChart);
+    initLevels();
+  </script>
+</body>
+</html>
